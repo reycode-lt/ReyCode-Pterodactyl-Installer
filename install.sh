@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 APP_NAME="REYCODE PTERODACTYL INSTALLER"
-VERSION="0.1.0"
+VERSION="0.2.0"
 BASE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 MODULE_DIR="$BASE_DIR/modules"
 
@@ -42,13 +42,14 @@ banner() {
 }
 
 menu() {
-    echo "[1] Fresh Install"
-    echo "[2] Repair Installation"
-    echo "[3] Reinstall Panel"
-    echo "[4] Install / Repair Wings"
-    echo "[5] Create Node & Allocation"
-    echo "[6] Import Eggs"
-    echo "[7] Generate API Keys"
+    echo "[1] Full Automatic Install"
+    echo "[2] Fresh Install"
+    echo "[3] Repair Installation"
+    echo "[4] Reinstall Panel"
+    echo "[5] Install / Repair Wings"
+    echo "[6] Create Node & Allocation"
+    echo "[7] Import Eggs"
+    echo "[8] Generate API Keys"
     echo "[0] Exit"
     echo
 }
@@ -58,7 +59,7 @@ run_module() {
     local function_name="$2"
 
     if [[ ! -f "$MODULE_DIR/$file" ]]; then
-        error "Module $file belum tersedia."
+        error "Module $file belum tersedia: $MODULE_DIR/$file"
         return 1
     fi
 
@@ -82,13 +83,14 @@ run_menu() {
         echo
 
         case "$choice" in
-            1) run_module panel.sh fresh_install ;;
-            2) run_module panel.sh repair_install ;;
-            3) run_module panel.sh reinstall_panel ;;
-            4) run_module wings.sh install_or_repair_wings ;;
-            5) run_module node.sh create_node_and_allocations ;;
-            6) run_module eggs.sh import_eggs ;;
-            7) run_module apikey.sh generate_api_keys ;;
+            1) run_module auto.sh auto_install ;;
+            2) run_module panel.sh fresh_install ;;
+            3) run_module panel.sh repair_install ;;
+            4) run_module panel.sh reinstall_panel ;;
+            5) run_module wings.sh install_or_repair_wings ;;
+            6) run_module node.sh create_node_and_allocations ;;
+            7) run_module eggs.sh import_eggs ;;
+            8) run_module apikey.sh generate_api_keys ;;
             0) exit 0 ;;
             *) warning "Pilihan tidak valid." ;;
         esac
